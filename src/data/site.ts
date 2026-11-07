@@ -3,10 +3,10 @@
 
 export const site = {
   name: 'Shubham Sinha',
-  role: 'Python backend & AI engineer',
+  role: 'Backend Software Engineer',
   url: 'https://shubhamsinha1010.github.io',
   description:
-    'Shubham Sinha is a Python backend and AI engineer with five years of experience in search, data pipelines and machine learning features.',
+    'Shubham Sinha is a backend software engineer with 5+ years of Python experience in search, payments and data-heavy products, plus hands-on LLM agent and RAG projects.',
   email: 'sinhashubham1911@gmail.com',
   phone: { display: '+91 89051 69414', raw: '+918905169414' },
   location: 'Remote, India',
@@ -33,7 +33,7 @@ export const statement = {
 };
 
 export const facts = [
-  { num: '50%', label: 'more throughput on billion-row reporting queries' },
+  { num: '+25%', label: 'more throughput on billion-row reporting queries' },
   { num: '<60 s', label: 'for a database change to reach search, down from overnight' },
   { num: '19M+', label: 'users on the UPI payment flows I built' },
   { num: '+23%', label: 'more accurate brand and category tagging' },
@@ -56,10 +56,10 @@ export const jobs: Job[] = [
     dates: 'Jan 2024 to now',
     place: 'Remote, India',
     records: [
-      'Sped up reporting queries on a <strong>billion-row</strong> MySQL database. Heavy reads now take seconds instead of minutes, and throughput went up <strong>50%</strong>.',
+      'Worked with the data engineering team to speed up reporting queries on a <strong>billion-row</strong> MySQL database. Heavy reports now take seconds instead of minutes, and throughput went up <strong>25%</strong>.',
       'Built a <strong>Django REST</strong> service on top of <strong>Elasticsearch</strong>, with business APIs, search and data loading in separate layers. Median response time dropped by <strong>150 ms</strong>.',
       'Replaced the nightly search rebuild with a live <strong>change data capture</strong> pipeline from MySQL to Elasticsearch, using pub/sub and <strong>Celery</strong>. Changes now reach search in under <strong>60 s</strong>.',
-      'Set up EC2, RDS, S3 and Lambda with <strong>Terraform</strong>. A new environment now takes minutes instead of hours.',
+      'Automated EC2, RDS, S3 and Lambda with <strong>Terraform</strong> across 3 environments. A new environment now takes <strong>15 minutes</strong> instead of about 6 hours.',
       'Fine-tuned <strong>Hugging Face</strong> models, with <strong>spaCy</strong> for text cleanup, on US, Canadian and German product catalogs. Brand and category tagging became <strong>23%</strong> more accurate.',
     ],
     stack: ['Python', 'Django REST', 'Elasticsearch', 'Celery', 'Terraform', 'AWS'],
@@ -70,10 +70,10 @@ export const jobs: Job[] = [
     dates: 'Dec 2020 to Dec 2023',
     place: 'Ahmedabad, India',
     records: [
-      'Built <strong>UPI</strong> deposit flows for a crypto platform with <strong>19M+</strong> users, so people could add money to their wallets without a card.',
+      'Built <strong>UPI</strong> deposits end to end for a card-only crypto wallet with <strong>19M+</strong> users. Within 6 months, UPI handled about <strong>50K</strong> deposits a month, <strong>30%</strong> of all deposits.',
       'Built <strong>Grafana</strong> and <strong>ELK</strong> payment dashboards with the on-call teams. Problems were spotted sooner, and the time to fix incidents (<strong>MTTR</strong>) dropped by <strong>40%</strong>.',
-      'Wrote <strong>RabbitMQ</strong> producers and consumers for a national employment platform, so its microservices no longer had to wait on each other.',
-      'Moved builds and deployments to <strong>Jenkins CI/CD</strong>, which removed most of the manual release steps.',
+      'Moved slow resume parsing and email sending to async <strong>RabbitMQ</strong> workers with retries, for a job portal with <strong>2M+</strong> users. API timeouts dropped by <strong>60%</strong>.',
+      'Automated builds and deployments for 6 services with <strong>Jenkins CI/CD</strong>. A release now takes about <strong>20 minutes</strong> instead of 2 hours.',
     ],
     stack: ['Python', 'RabbitMQ', 'Grafana', 'ELK', 'Jenkins'],
   },
@@ -93,7 +93,7 @@ export const about = {
   ],
   skills: [
     { key: 'Languages', value: 'Python, SQL, Go' },
-    { key: 'Backend', value: 'Django, DRF, FastAPI, MySQL, PostgreSQL, Celery' },
+    { key: 'Backend', value: 'Django, DRF, FastAPI, MySQL, PostgreSQL, Redis, MongoDB, Celery, SQLAlchemy' },
     { key: 'Search and streaming', value: 'Elasticsearch, Kafka, Debezium, RabbitMQ' },
     { key: 'Cloud and delivery', value: 'AWS, Terraform, Docker, Kubernetes, Jenkins, GitHub Actions' },
     { key: 'Observability', value: 'Grafana, ELK, Prometheus' },
@@ -191,7 +191,7 @@ export const projects: Project[] = [
           html: '<p>The code is split into layers for the same reason the graph is. A shared core handles config, typed errors and logging with structlog. Agent nodes share prompt loading and JSON parsing. Graphs only connect nodes and edges. A FastAPI layer handles CRUD, approve, edit-plan, the SSE stream and webhooks. Unit tests cover supervisor routing, the planner and the executor with a mocked LLM, plus the fakes. Integration tests run the whole graph, including the pause, <code>update_state</code> and the resume. Pre-commit runs Ruff, and Docker Compose starts the API with Postgres checkpoints so you can test restarts.</p>',
         },
       ],
-      outcomeHeading: 'By design',
+      outcomeLead: 'In 10 simulated incidents, it found the root cause in 8, with a first diagnosis in about 2 minutes.',
       results: [
         { num: '4', label: 'specialist agents investigating at the same time' },
         { num: 'Human', label: 'approval before every risky action' },
@@ -265,7 +265,7 @@ export const projects: Project[] = [
       ],
       decisionsHeading: 'The hard parts',
       decisions: [
-        { heading: 'Each change applied once, even when messages repeat', html: '<p>Kafka offsets are saved only after a batch is safely written to Elasticsearch. Each write is <strong>version-checked</strong> using Debezium\'s <code>ts_ms</code> timestamp (<code>version_type=external_gte</code>). So a repeated or late message can never replace a document with an older version.</p>' },
+        { heading: 'Each change applied once, even when messages repeat', html: '<p>Kafka offsets are saved only after a batch is safely written to Elasticsearch. Each write is <strong>version-checked</strong> using Debezium\'s <code>ts_ms</code> timestamp (<code>version_type=external_gte</code>). So a repeated or late message can never replace a document with an older version. A replay of <strong>100K events</strong> produced zero duplicates.</p>' },
         { heading: 'Rebuild from the log, set bad messages aside', html: '<p>Kafka keeps the full change history, so rebuilding the index is a <strong>replay</strong> of the log, not a full reindex that hits the database hard. Messages that can\'t be read, or keep failing, go to a <strong>dead-letter topic</strong> so they don\'t block the stream.</p>' },
         { heading: 'Ranking that is free and easy to inspect', html: '<p>Elastic\'s built-in RRF needs a paid plan, so I combine the keyword and vector lists in code (<code>k = 60</code>). Every result shows both ranks, so it\'s clear why it ranked where it did, and it\'s easy to tune.</p>' },
         { heading: 'Keeping the main path fast', html: '<p>Fetching Wikipedia summaries before indexing slowed everything down. Now they are fetched <strong>after</strong> the document is searchable. Changes reach search quickly, and the summaries still arrive a moment later.</p>' },
