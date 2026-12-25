@@ -6,10 +6,10 @@ export const site = {
   role: 'Backend Software Engineer',
   url: 'https://shubhamsinha1010.github.io',
   description:
-    'Shubham Sinha is a backend software engineer with 5+ years of Python experience in search, payments and data-heavy products, plus hands-on LLM agent and RAG projects.',
+    'Shubham Sinha is a backend software engineer with 6 years of Python experience in search, payments, data-heavy products and LLM pipelines, plus hands-on agent and RAG projects.',
   email: 'sinhashubham1911@gmail.com',
   phone: { display: '+91 89051 69414', raw: '+918905169414' },
-  location: 'Remote, India',
+  location: 'Based in India, happy to relocate',
   status: 'Open to backend and AI engineer roles',
   resume: '/assets/Shubham_Resume.pdf',
   socials: [
@@ -26,7 +26,7 @@ export const nav = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const stackStrip = ['Python', 'Django', 'FastAPI', 'Elasticsearch', 'Kafka', 'Debezium', 'Celery', 'LangGraph', 'Hugging Face', 'AWS', 'Terraform', 'Kubernetes', 'PostgreSQL', 'Grafana'];
+export const stackStrip = ['Python', 'Django', 'FastAPI', 'Elasticsearch', 'Kafka', 'Debezium', 'Celery', 'OpenAI API', 'LangGraph', 'Hugging Face', 'AWS', 'Terraform', 'Kubernetes', 'PostgreSQL', 'Grafana'];
 
 export const statement = {
   text: 'Search that used to update overnight now updates in under a minute. Reports on a billion rows that took minutes now load in seconds. I like the parts of a product people only notice when they break: search that finds the right thing, data that stays fresh, and services that stay fast under load.',
@@ -35,7 +35,7 @@ export const statement = {
 export const facts = [
   { num: '+25%', label: 'more throughput on billion-row reporting queries' },
   { num: '<60 s', label: 'for a database change to reach search, down from overnight' },
-  { num: '19M+', label: 'users on the UPI payment flows I built' },
+  { num: '19M+', label: 'users on the crypto wallet I built UPI deposits for' },
   { num: '+23%', label: 'more accurate brand and category tagging' },
   { num: '−40%', label: 'time to fix payment incidents, after new dashboards' },
 ];
@@ -57,12 +57,15 @@ export const jobs: Job[] = [
     place: 'Remote, India',
     records: [
       'Worked with the data engineering team to speed up reporting queries on a <strong>billion-row</strong> MySQL database. Heavy reports now take seconds instead of minutes, and throughput went up <strong>25%</strong>.',
-      'Built a <strong>Django REST</strong> service on top of <strong>Elasticsearch</strong>, with business APIs, search and data loading in separate layers. Median response time dropped by <strong>150 ms</strong>.',
-      'Replaced the nightly search rebuild with a live <strong>change data capture</strong> pipeline from MySQL to Elasticsearch, using pub/sub and <strong>Celery</strong>. Changes now reach search in under <strong>60 s</strong>.',
+      'Redesigned a <strong>Python</strong> and <strong>Django REST</strong> service on top of <strong>Elasticsearch</strong>, with business APIs, search and data loading in separate layers. Median response time dropped by <strong>150 ms</strong>.',
+      'Replaced the nightly search rebuild with a live <strong>change data capture</strong> pipeline from MySQL to Elasticsearch, using <strong>Debezium</strong>, <strong>Kafka</strong> and <strong>Celery</strong>. Changes now reach search in under <strong>60 s</strong>.',
+      'Added <strong>hybrid search</strong> to the product catalog with <strong>FastAPI</strong> and Elasticsearch. Keyword and vector search together match different brand spellings and category names.',
+      'Built an <strong>LLM pipeline</strong> with <strong>OpenAI</strong> models that searches the web for brand, category, UPC and product details, then writes clearer item names for the US, Canada, Germany and Korea catalogs. I added prompt caching, and <strong>promptfoo</strong> evals to compare models.',
+      'Scaled <strong>Kubernetes</strong> cron jobs that send up to <strong>300K</strong> requests an hour, using <strong>KEDA</strong> autoscaling. Requests for workers are queued through several <strong>Kafka</strong> topics, with a dead-letter queue for failed messages.',
       'Automated EC2, RDS, S3 and Lambda with <strong>Terraform</strong> across 3 environments. A new environment now takes <strong>15 minutes</strong> instead of about 6 hours.',
       'Fine-tuned <strong>Hugging Face</strong> models, with <strong>spaCy</strong> for text cleanup, on US, Canadian and German product catalogs. Brand and category tagging became <strong>23%</strong> more accurate.',
     ],
-    stack: ['Python', 'Django REST', 'Elasticsearch', 'Celery', 'Terraform', 'AWS'],
+    stack: ['Python', 'Django REST', 'FastAPI', 'Elasticsearch', 'Debezium', 'Kafka', 'Celery', 'Kubernetes', 'OpenAI API', 'Terraform', 'AWS'],
   },
   {
     company: 'Inexture Solutions',
@@ -75,7 +78,7 @@ export const jobs: Job[] = [
       'Moved slow resume parsing and email sending to async <strong>RabbitMQ</strong> workers with retries, for a job portal with <strong>2M+</strong> users. API timeouts dropped by <strong>60%</strong>.',
       'Automated builds and deployments for 6 services with <strong>Jenkins CI/CD</strong>. A release now takes about <strong>20 minutes</strong> instead of 2 hours.',
     ],
-    stack: ['Python', 'RabbitMQ', 'Grafana', 'ELK', 'Jenkins'],
+    stack: ['Python', 'Django', 'RabbitMQ', 'Grafana', 'ELK', 'Jenkins'],
   },
 ];
 
@@ -88,16 +91,16 @@ export const education = {
 
 export const about = {
   bio: [
-    'I work at <strong>Numerator</strong>. I speed up reporting queries on a billion-row database, run a Django REST and Elasticsearch service, and stream database changes into search as they happen. Before that, at <strong>Inexture</strong>, I built UPI deposits for a platform with 19M+ users, plus the dashboards that helped the team fix incidents faster.',
+    'I work at <strong>Numerator</strong>. I speed up reporting queries on a billion-row database, run a Django REST and Elasticsearch service, and stream database changes into search as they happen. I also built an LLM pipeline there that writes clearer product names. Before that, at <strong>Inexture</strong>, I built UPI deposits for a platform with 19M+ users, plus the dashboards that helped the team fix incidents faster.',
     'I care about code that stays correct when many things happen at once, clear types, and systems you can still understand at 2 a.m. Outside work I build things like <a class="link" href="/work/criclot.html">CricLot</a>, a live auction app where the <span class="nowrap">server decides</span> everything, and <a class="link" href="/work/incident-commander.html">Incident Commander</a>, an on-call assistant that asks before it acts.',
   ],
   skills: [
     { key: 'Languages', value: 'Python, SQL, Go' },
     { key: 'Backend', value: 'Django, DRF, FastAPI, MySQL, PostgreSQL, Redis, MongoDB, Celery, SQLAlchemy' },
     { key: 'Search and streaming', value: 'Elasticsearch, Kafka, Debezium, RabbitMQ' },
-    { key: 'Cloud and delivery', value: 'AWS, Terraform, Docker, Kubernetes, Jenkins, GitHub Actions' },
+    { key: 'Cloud and delivery', value: 'AWS, Terraform, Docker, Kubernetes, KEDA, Jenkins, GitHub Actions' },
     { key: 'Observability', value: 'Grafana, ELK, Prometheus' },
-    { key: 'AI and NLP', value: 'LangGraph, LangChain, Hugging Face, spaCy, Transformers, RAG' },
+    { key: 'AI and NLP', value: 'OpenAI API, promptfoo, LangGraph, LangChain, Hugging Face, spaCy, Transformers, RAG, Vector search' },
   ],
 };
 
@@ -426,7 +429,7 @@ export const projects: Project[] = [
       summary:
         'Search was rebuilt once a night, so results could be up to a day old. I replaced that with a change data capture pipeline that streams MySQL changes into Elasticsearch in under a minute. It runs all the time, handles duplicate messages safely, and can replay history when needed.',
       role: 'Backend engineer',
-      type: 'Search over billions of rows',
+      type: 'Search over a very large MySQL database',
       links: [{ label: 'Download resume', href: '/assets/Shubham_Resume.pdf' }],
       sections: [
         {

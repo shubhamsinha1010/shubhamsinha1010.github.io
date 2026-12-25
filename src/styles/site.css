@@ -182,6 +182,7 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:
 /* ---------- About ---------- */
 .about { padding-block: clamp(4rem, 8vw, 7rem); }
 .about__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; margin-top: 3rem; }
+.about__grid--solo { grid-template-columns: minmax(0, 46rem); justify-content: center; }
 .about__video { position: relative; margin-bottom: 1.75rem; container-type: inline-size; }
 .about__video video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-m); background: #000; }
 .nametag {

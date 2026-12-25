@@ -9,7 +9,7 @@
 
 ## Phase 0: Brief
 
-- **Subject:** Shubham Sinha, Python backend and AI engineer, 5+ years. Numerator (Jan 2024 to now,
+- **Subject:** Shubham Sinha, Python backend and AI engineer, 6 years. Numerator (Jan 2024 to now,
   remote), Inexture Solutions (Dec 2020 to Dec 2023, Ahmedabad). B.Tech IT, Dharmsinh Desai University.
 - **Audience:** recruiters, hiring managers and senior engineers screening for backend / AI roles.
 - **Job of the site:** get him hired. In 3 seconds: who he is, what he builds, where the work is.

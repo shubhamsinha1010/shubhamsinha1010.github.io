@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Pipeline from '../components/Pipeline.astro';
 import { about, education, facts, jobs, projects, site, stackStrip, statement } from '../data/site';
+// Hidden until the video matches the resume: it still says +50% throughput, 5+ years and Engineer 1.
+const showIntro = false;
 ---
 <Base home>
   <section class="hero" data-hero aria-labelledby="hero-title">
@@ -12,7 +14,7 @@ import { about, education, facts, jobs, projects, site, stackStrip, statement } 
           Hi, I'm Shubham. I build <span class="hl">search</span> and data pipelines that keep&nbsp;up.
         </h1>
         <p class="hero__lead" data-reveal="fade" data-intro data-delay="0.35">
-          I've spent five years building Python backends, search and live data pipelines. These days I add AI features on top. I work at Numerator.
+          I've spent six years building Python backends, search and live data pipelines. At Numerator, I also build AI features with LLMs.
         </p>
         <div class="hero__cta" data-reveal="fade" data-intro data-delay="0.5">
           <a class="btn btn--dark" href="#work">See my work</a>
@@ -103,7 +105,8 @@ import { about, education, facts, jobs, projects, site, stackStrip, statement } 
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <h2 class="h-sec" id="about-title" data-split="lines">A bit about me</h2>
-      <div class="about__grid">
+      <div class:list={['about__grid', { 'about__grid--solo': !showIntro }]}>
+        {showIntro && (
         <figure class="about__video" data-reveal="up">
           <video controls playsinline preload="none" data-poster="/assets/video/intro.jpg" width="1920" height="1080">
             <source src="/assets/video/intro.mp4" type="video/mp4" />
@@ -117,6 +120,7 @@ import { about, education, facts, jobs, projects, site, stackStrip, statement } 
             <span>A 90-second intro, in my own words</span>
           </figcaption>
         </figure>
+        )}
         <div class="about__text" data-reveal="up" data-delay="0.1">
           <picture class="about__portrait">
             <source srcset="/assets/img/shubham.webp" type="image/webp" />
